@@ -55,7 +55,7 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 | `attendee_id`    | `INT`                            | `NOT NULL`, `FOREIGN KEY -> users(id)`  | ID of the user making the booking          |
 | `tickets_booked` | `INT`                            | `NOT NULL`                              | Number of tickets reserved in this booking |
 | `total_price`    | `DECIMAL(10, 2)`                 | `NOT NULL`                              | Total cost for the booked tickets          |
-| `status`         | `ENUM('confirmed', 'cancelled')` | `NOT NULL`                              | Current status of the booking              |
+| `status`         | `ENUM('confirmed', 'cancelled')` | `NOT NULL`, `DEFAULT 'confirmed'`                              | Current status of the booking              |
 | `created_at`     | `TIMESTAMPTZ`                    | `NOT NULL`, `DEFAULT NOW()`             | Record creation timestamp                  |
 | `updated_at`     | `TIMESTAMPTZ`                    | `NOT NULL`, `DEFAULT NOW()`             | Record last update timestamp               |
 
