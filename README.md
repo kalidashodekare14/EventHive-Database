@@ -102,4 +102,5 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 - **Video Link:** [Watch Viva Presentation](https://example.com/your-viva-video-link)
 
 ## Conclusion
+
 This project delivers a structured PostgreSQL schema and verified SQL queries for event management and ticket booking. It provides reliable data integrity and clear reporting for bookings, seat availability, and event revenue.
