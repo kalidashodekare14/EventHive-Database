@@ -57,9 +57,11 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 
 
 ## Table Relationships
-- **1:N (One-to-Many):** `users` -> `[table_2]` (One user can have multiple records, each tied to a single user.)
-- **N:1 (Many-to-One):** `[table_2]` -> `users` (Multiple records reference one `users` entry.)
-- **M:N (if applicable):** Modeled via `[junction_table]` linking `users` and `[entity_b]`.
+| Relationship | Forward | Reverse | Meaning |
+|---|:---:|:---:|---|
+| User organizes events | 1:N | N:1 | An organizer can run zero or more events. Each event has one organizer. |
+| User makes bookings | 1:N | N:1 | A user can make zero or more bookings. Each booking belongs to one user. |
+| Event receives bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
 
 ## Entity Relationship Diagram (ERD)
 [EventHive ERD](https://drawsql.app/teams/kalidash-odekare/diagrams/eventhive-assignment)
