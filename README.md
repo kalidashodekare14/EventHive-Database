@@ -24,8 +24,8 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 | `email` | `VARCHAR(255)` | `UNIQUE`, `NOT NULL` | Unique email address for login and contact |
 | `password` | `VARCHAR(255)` | `NOT NULL` | Hashed password string |
 | `role` | `ENUM('attendee', 'organizer')` | `NOT NULL`, `DEFAULT 'attendee'` | Role of the user in the system |
-| `created_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record creation timestamp |
-| `updated_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record last update timestamp |
+| `created_at` | `TIMESTAMPTZ` | `NOT NULL`, `DEFAULT NOW()` | Record creation timestamp |
+| `updated_at` | `TIMESTAMPTZ` | `NOT NULL`, `DEFAULT NOW()` | Record last update timestamp |
 
 ### 2. `events`
 | Column | Type | Constraints | Description |
@@ -40,8 +40,8 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 | `available_seats` | `INT` | `NOT NULL` | Number of remaining unbooked seats |
 | `price` | `DECIMAL(10, 2)` | `NOT NULL` | Ticket price per seat |
 | `organizer_id` | `INT` | `NOT NULL`, `FOREIGN KEY -> users(id)` | ID of the organizer who created the event |
-| `created_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record creation timestamp |
-| `updated_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record last update timestamp |
+| `created_at` | `TIMESTAMPTZ` | `NOT NULL`, `DEFAULT NOW()` | Record creation timestamp |
+| `updated_at` | `TIMESTAMPTZ` | `NOT NULL`, `DEFAULT NOW()` | Record last update timestamp |
 
 ### 3. `bookings`
 | Column | Type | Constraints | Description |
@@ -52,8 +52,8 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 | `tickets_booked` | `INT` | `NOT NULL` | Number of tickets reserved in this booking |
 | `total_price` | `DECIMAL(10, 2)` | `NOT NULL` | Total cost for the booked tickets |
 | `status` | `ENUM('confirmed', 'cancelled')` | `NOT NULL` | Current status of the booking |
-| `created_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record creation timestamp |
-| `updated_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record last update timestamp |
+| `created_at` | `TIMESTAMPTZ` | `NOT NULL`, `DEFAULT NOW()` | Record creation timestamp |
+| `updated_at` | `TIMESTAMPTZ` | `NOT NULL`, `DEFAULT NOW()` | Record last update timestamp |
 
 
 ## Table Relationships
