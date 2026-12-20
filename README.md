@@ -73,13 +73,13 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 
 ## `queries.sql` Explanations
 
-### Query 1: INNER JOIN
+### Query 1: Booking history
 
 - **Requirement:** Return the booking ID, attendee name, event ID, event title, ticket quantity, original booking total, and status for every booking, including cancelled bookings, ordered by booking ID from lowest to highest.
 
 - **Explanation:** Queries the `bookings` table and joins `users` and `events` via `attendee_id` and `event_id` using `INNER JOIN`. It selects `booking_id`, `attendee_name`, `event_id`, `event_title`, `tickets_booked`, `total_price`, and `status`, then sorts the rows by `booking_id` in ascending order.
 
-### Query 2: NOT EXISTS
+### Query 2: Events with no booking history
 
 - **Requirement:** Find events that have never received a booking (events with only cancelled bookings still count as having booking history). Return the event ID, title, and category ordered by event ID in ascending order.
 
