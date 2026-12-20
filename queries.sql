@@ -46,7 +46,7 @@ FROM
 WHERE
   category = 'tech'
   AND available_seats > 0
-  AND date > '2027-02-01 09:00:00+06'::timestamptz
+  AND date >= '2027-02-01 09:00:00+06'::timestamptz
 ORDER BY
   date,
   event_id ASC;
