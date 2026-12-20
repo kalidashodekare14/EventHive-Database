@@ -1,4 +1,4 @@
-# Database Design & SQL Queries
+# EventHive - Database Design & SQL Queries
 
 ## Project Overview
 EventHive is a PostgreSQL database project for an event management and ticket booking system. Organizers can create events, attendees and organizers can book seats, and stakeholders can track which events have bookings as well as the revenue earned by popular events. This project focuses strictly on the relational database schema and SQL queries, without backend application code or deployment infrastructure.
@@ -19,17 +19,42 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 ### 1. `users`
 | Column | Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | `BIGINT` | `PRIMARY KEY`, `AUTO_INCREMENT` | Unique user identifier |
-| `full_name` | `VARCHAR(120)` | `NOT NULL` | Full name of the user |
-| `email` | `VARCHAR(150)` | `UNIQUE`, `NOT NULL` | Login and contact email |
+| `id` | `SERIAL` | `PRIMARY KEY` | Unique identifier for each user |
+| `name` | `VARCHAR(255)` | `NOT NULL` | Full name of the user |
+| `email` | `VARCHAR(255)` | `UNIQUE`, `NOT NULL` | Unique email address for login and contact |
+| `password` | `VARCHAR(255)` | `NOT NULL` | Hashed password string |
+| `role` | `ENUM('attendee', 'organizer')` | `NOT NULL`, `DEFAULT 'attendee'` | Role of the user in the system |
 | `created_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record creation timestamp |
+| `updated_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record last update timestamp |
 
-### 2. `[table_2]`
+### 2. `events`
 | Column | Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | `BIGINT` | `PRIMARY KEY` | Unique identifier |
-| `user_id` | `BIGINT` | `FOREIGN KEY -> users(id)` | Reference to the owning user |
-| `[attribute]` | `[TYPE]` | `[CONSTRAINT]` | Column description |
+| `id` | `SERIAL` | `PRIMARY KEY` | Unique identifier for each event |
+| `title` | `VARCHAR(255)` | `NOT NULL` | Title or name of the event |
+| `description` | `TEXT` | `NOT NULL` | Detailed description of the event |
+| `category` | `VARCHAR(255)` | `NOT NULL` | Event category (e.g., Workshop, Concert) |
+| `date` | `DATE` | `NOT NULL` | Scheduled date of the event |
+| `location` | `VARCHAR(255)` | `NOT NULL` | Venue or location of the event |
+| `total_seats` | `INT` | `NOT NULL` | Total number of seats available for the event |
+| `available_seats` | `INT` | `NOT NULL` | Number of remaining unbooked seats |
+| `price` | `DECIMAL(10, 2)` | `NOT NULL` | Ticket price per seat |
+| `organizer_id` | `INT` | `NOT NULL`, `FOREIGN KEY -> users(id)` | ID of the organizer who created the event |
+| `created_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record creation timestamp |
+| `updated_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record last update timestamp |
+
+### 3. `bookings`
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `SERIAL` | `PRIMARY KEY` | Unique identifier for each booking |
+| `event_id` | `INT` | `NOT NULL`, `FOREIGN KEY -> events(id)` | ID of the booked event |
+| `attendee_id` | `INT` | `NOT NULL`, `FOREIGN KEY -> users(id)` | ID of the user making the booking |
+| `tickets_booked` | `INT` | `NOT NULL` | Number of tickets reserved in this booking |
+| `total_price` | `DECIMAL(10, 2)` | `NOT NULL` | Total cost for the booked tickets |
+| `status` | `ENUM('confirmed', 'cancelled')` | `NOT NULL` | Current status of the booking |
+| `created_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record creation timestamp |
+| `updated_at` | `TIMESTAMP` | `DEFAULT CURRENT_TIMESTAMP` | Record last update timestamp |
+
 
 ## Table Relationships
 - **1:N (One-to-Many):** `users` -> `[table_2]` (One user can have multiple records, each tied to a single user.)
