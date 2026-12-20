@@ -12,7 +12,7 @@ FROM
   INNER JOIN users AS u ON b.attendee_id = u.id
   INNER JOIN events AS e ON b.event_id = e.id
 ORDER BY
-  b.id ASC;
+  booking_id ASC;
 
 
 -- Query 2
@@ -49,7 +49,7 @@ WHERE
   AND date > '2027-02-01 09:00:00+06'::timestamptz
 ORDER BY
   date,
-  id ASC;
+  event_id ASC;
 
 
 -- Query 4
@@ -57,7 +57,7 @@ SELECT
   e.id AS event_id,
   title,
   count(*) AS confirmed_bookings,
-  sum(tickets_booked),
+  sum(tickets_booked) as tickets_sold,
   sum(total_price) AS revenue
 FROM
   bookings AS b
