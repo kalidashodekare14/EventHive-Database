@@ -99,7 +99,7 @@ EventHive is a PostgreSQL database project for an event management and ticket bo
 
 ## Viva Video
 
-- **Video Link:** [Watch Viva Presentation](https://example.com/your-viva-video-link)
+- **Video Link:** [Watch Viva Presentation](https://drive.google.com/drive/folders/165zENoproKZFG0uYJlbjhPPQKASz8c9-?usp=drive_link)
 
 ## Conclusion
 
